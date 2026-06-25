@@ -1,3 +1,13 @@
+---
+title: QueueStorm
+emoji: 🎫
+colorFrom: blue
+colorTo: green
+sdk: docker
+app_port: 7860
+pinned: false
+---
+
 # QueueStorm
 
 CRM Ticket Triage Service — SUST CSE Carnival 2026 (Mock Preliminary)
@@ -83,8 +93,8 @@ pytest tests/
 | Variable        | Default | Description                                  |
 |-----------------|---------|----------------------------------------------|
 | `PORT`          | `8000`  | Port the server listens on                   |
-| `USE_LLM`       | —       | Set `true` to enable LLM fallback (off by default) |
-| `ANTHROPIC_API_KEY` | —   | Required only if `USE_LLM=true`              |
+| `USE_LLM`       | —       | Set `true` to enable DeepSeek LLM for richer summaries |
+| `DEEPSEEK_API_KEY` | —    | Required only if `USE_LLM=true`              |
 
 See `.env.example`. **Never commit `.env` to the repo.**
 
@@ -120,4 +130,4 @@ Supports English and Bengali (বাংলা) messages.
 ## Known issues / open decisions
 
 - **Phishing-vs-money collision**: a message containing both phishing and wrong-transfer signals routes to `phishing_or_social_engineering` (fraud_risk owns it — deliberate choice).
-- **LLM**: disabled for this round. Rules-only is deterministic, faster, and has no external dependencies.
+- **LLM**: DeepSeek API (`deepseek-chat`) is used when `USE_LLM=true` to generate richer `agent_summary` text. Falls back to rule-based templates if the API is unreachable or times out.
